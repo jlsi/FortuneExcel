@@ -4,33 +4,21 @@
 <h1 align="center">FortuneExcel</h1>
 <p align="center">FortuneExcel is an .xlsx and .csv import/export plugin for FortuneSheet / ProsperaSheet.</p>
 
-<div align="center">
-
-<p>
-  <a href="http://npmjs.com/package/@corbe30/fortune-excel" alt="fortuneExcel on npm">
-    <img src="https://img.shields.io/npm/v/@corbe30/fortune-excel" />
-  </a> 
-  <a href="http://npmjs.com/package/@corbe30/fortune-excel" alt="fortuneExcel downloads">
-    <img src="https://img.shields.io/npm/d18m/%40corbe30%2Ffortune-excel" />
-  </a>
-  <a href="https://corbe30.github.io/FortuneExcel/" alt="fortuneExcel storybok">
-    <img src="https://img.shields.io/badge/storybook-FF4785" />
-  </a>
-</p>
-
-</div>
-
 ## Usage
 
 1. Install the package:
+    ```ini
+    @jlsi:registry=https://npm.pkg.github.com
+    //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+    ```
     ```js
-    npm i @corbe30/fortune-excel
+    npm i @jlsi/sheet-for-excel
     ```
 
-2. Import/export toolbar item ([code example](https://github.com/Corbe30/FortuneExcel/tree/main/src/stories/Plugin.tsx))
+2. Import/export toolbar item ([code example](https://github.com/jlsi/FortuneExcel/tree/main/src/stories/Plugin.tsx))
     > Note: `<FortuneExcelHelper />` is a hidden component.
     ```js
-    import { FortuneExcelHelper, importToolBarItem, exportToolBarItem } from "@corbe30/fortune-excel";
+    import { FortuneExcelHelper, importToolBarItem, exportToolBarItem } from "@jlsi/sheet-for-excel";
 
     function App() {
       const sheetRef = useRef();
@@ -57,9 +45,9 @@
     }
     ```
 
-3. Programmatic import/export ([code example](https://github.com/Corbe30/FortuneExcel/tree/main/src/stories/Manual.tsx))
+3. Programmatic import/export ([code example](https://github.com/jlsi/FortuneExcel/tree/main/src/stories/Manual.tsx))
     ```js
-    import { transformFortuneToExcel } from "@corbe30/fortune-excel";
+    import { transformFortuneToExcel } from "@jlsi/sheet-for-excel";
 
     const manualExport = async () => {
       const exportedFile = await transformFortuneToExcel(
@@ -73,7 +61,7 @@
     <button onClick={manualExport}>Export</button>
     ```
     ```js
-    import { transformExcelToFortune } from "@corbe30/fortune-excel";
+    import { transformExcelToFortune } from "@jlsi/sheet-for-excel";
      
     const manualImport = async (event) => {
       await transformExcelToFortune(

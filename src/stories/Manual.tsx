@@ -4,7 +4,7 @@ import "@fortune-sheet/react/dist/index.css";
 import {
   transformExcelToFortune,
   transformFortuneToExcel,
-} from "@corbe30/fortune-excel";
+} from "@jlsi/sheet-for-excel";
 
 const FloatingContainer = (props: any) => {
   const { children } = props;
