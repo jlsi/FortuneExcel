@@ -1,5 +1,5 @@
 {
-  "name": "@corbe30/fortune-excel",
+  "name": "@jlsi/sheet-for-excel",
   "workspaces": [
     "src/*"
   ],
@@ -7,16 +7,23 @@
   "description": "An Excel import/export import library for FortuneSheet",
   "main": "dist/main.js",
   "types": "dist/main.d.ts",
+  "files": [
+    "dist",
+    "fortuneExcelLogo.png"
+  ],
   "keywords": [
     "fortunesheet",
     "spreadsheet",
     "excel"
   ],
   "author": "shashankc1705@gmail.com",
-  "homepage": "https://corbe30.github.io/FortuneExcel",
+  "homepage": "https://github.com/jlsi/FortuneExcel#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Corbe30/FortuneExcel.git"
+    "url": "git+https://github.com/jlsi/FortuneExcel.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "license": "MIT",
   "devDependencies": {

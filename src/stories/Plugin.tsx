@@ -5,7 +5,7 @@ import {
   exportToolBarItem,
   importToolBarItem,
   FortuneExcelHelper,
-} from "@corbe30/fortune-excel";
+} from "@jlsi/sheet-for-excel";
 
 export const PluginExample = () => {
   const [key, setKey] = React.useState(0);
