@@ -15,6 +15,11 @@ const drawingObjectsFixturePath = path.resolve(
   "fixtures",
   "issue17336_drawing_objects.xlsx"
 );
+const phoneticTextFixturePath = path.resolve(
+  __dirname,
+  "fixtures",
+  "phonetic-text.xlsx"
+);
 
 const toBuffer = (part) => {
   if (Buffer.isBuffer(part)) {
@@ -256,6 +261,19 @@ test("transformExcelToFortune formats numeric serial values with date formats as
   assert.equal(b1.v.m, undefined);
   assert.equal(b1.v.ct.fa, "0.0");
   assert.equal(b1.v.ct.t, "n");
+});
+
+test("transformExcelToFortune excludes phonetic runs from displayed cell text", async () => {
+  const fileBuffer = await fs.readFile(phoneticTextFixturePath);
+  const { setSheetsCalls } = await loadWorkbookBufferIntoFortune(
+    fileBuffer,
+    "phonetic-text.xlsx"
+  );
+  const [[sheet]] = setSheetsCalls;
+
+  const b7 = getCell(sheet, 6, 1);
+  assert.ok(b7);
+  assert.equal(b7.v.v, "日本語");
 });
 
 test("converted xls_preview.xlsx sheets can be mounted in Workbook", async () => {
