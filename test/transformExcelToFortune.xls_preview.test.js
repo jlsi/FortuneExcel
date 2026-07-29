@@ -8,12 +8,20 @@ const { JSDOM } = require("jsdom");
 const ExcelJS = require("exceljs");
 
 const { transformExcelToFortune } = require("../dist/main.js");
+const {
+  removePhoneticRuns,
+} = require("../dist/ToFortuneSheet/FortuneCell.js");
 
 const fixturePath = path.resolve(__dirname, "fixtures", "xls_preview.xlsx");
 const drawingObjectsFixturePath = path.resolve(
   __dirname,
   "fixtures",
   "issue17336_drawing_objects.xlsx"
+);
+const phoneticTextFixturePath = path.resolve(
+  __dirname,
+  "fixtures",
+  "phonetic-text.xlsx"
 );
 
 const toBuffer = (part) => {
@@ -112,6 +120,31 @@ const loadFixtureIntoFortune = async () => {
   const fileBuffer = await fs.readFile(fixturePath);
   return loadWorkbookBufferIntoFortune(fileBuffer, "xls_preview.xlsx");
 };
+
+test("removePhoneticRuns removes only phonetic run elements", () => {
+  const sharedStringXml =
+    '<si><t>本文rPh</t><rPh sb="0" eb="2"><t>ホンブン</t></rPh>' +
+    '<rPhExtra><t>保持する値1</t></rPhExtra>' +
+    '<rPh-extra><t>保持する値2</t></rPh-extra><phoneticPr fontId="1"/></si>';
+
+  assert.equal(
+    removePhoneticRuns(sharedStringXml),
+    '<si><t>本文rPh</t><rPhExtra><t>保持する値1</t></rPhExtra>' +
+      '<rPh-extra><t>保持する値2</t></rPh-extra>' +
+      '<phoneticPr fontId="1"/></si>'
+  );
+});
+
+test("removePhoneticRuns handles multiple and namespaced phonetic runs", () => {
+  const sharedStringXml =
+    '<si><t>本文</t><rPh sb="0" eb="1"><t>ホン</t></rPh>' +
+    '<x:rPh sb="1" eb="2"><x:t>ブン</x:t></x:rPh><r><t>書式付き本文</t></r></si>';
+
+  assert.equal(
+    removePhoneticRuns(sharedStringXml),
+    '<si><t>本文</t><r><t>書式付き本文</t></r></si>'
+  );
+});
 
 test("transformExcelToFortune converts xls_preview.xlsx into Fortune sheets", async () => {
   const {
@@ -256,6 +289,19 @@ test("transformExcelToFortune formats numeric serial values with date formats as
   assert.equal(b1.v.m, undefined);
   assert.equal(b1.v.ct.fa, "0.0");
   assert.equal(b1.v.ct.t, "n");
+});
+
+test("transformExcelToFortune excludes phonetic runs from displayed cell text", async () => {
+  const fileBuffer = await fs.readFile(phoneticTextFixturePath);
+  const { setSheetsCalls } = await loadWorkbookBufferIntoFortune(
+    fileBuffer,
+    "phonetic-text.xlsx"
+  );
+  const [[sheet]] = setSheetsCalls;
+
+  const b7 = getCell(sheet, 6, 1);
+  assert.ok(b7);
+  assert.equal(b7.v.v, "日本語");
 });
 
 test("converted xls_preview.xlsx sheets can be mounted in Workbook", async () => {

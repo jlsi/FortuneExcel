@@ -70,6 +70,12 @@ const LONG_WEEKDAY_NAMES = [
   "Saturday",
 ];
 
+export const removePhoneticRuns = (sharedStringXml: string) =>
+  sharedStringXml.replace(
+    /<(?:[\w.-]+:)?rPh(?:\s[^>]*)?>[\s\S]*?<\/(?:[\w.-]+:)?rPh\s*>/g,
+    ""
+  );
+
 type ExcelDateFormatPart = ExcelDateFormatLiteralPart | ExcelDateFormatTokenPart;
 
 interface ExcelDateFormatLiteralPart {
@@ -582,10 +588,14 @@ export class FortuneSheetCelldata extends FortuneSheetCelldataBase {
       if (t == ST_CellType["SharedString"]) {
         let siIndex = parseInt(v[0].value);
         let sharedSI = sharedStrings[siIndex];
+        // Phonetic runs are pronunciation hints, not part of the displayed cell text.
+        let displaySharedSI = new Element(
+          removePhoneticRuns(sharedSI.elementString)
+        );
 
-        let rFlag = sharedSI.getInnerElements("r");
+        let rFlag = displaySharedSI.getInnerElements("r");
         if (rFlag == null) {
-          let tFlag = sharedSI.getInnerElements("t");
+          let tFlag = displaySharedSI.getInnerElements("t");
           if (tFlag != null) {
             let text = "";
             tFlag.forEach((t) => {
